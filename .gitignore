@@ -2,6 +2,7 @@
 main
 typer
 instance
+recources.txt
 
 # object files and libraries
 *.o
