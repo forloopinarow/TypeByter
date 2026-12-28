@@ -1,6 +1,7 @@
 # compiled programs
 main
 typer
+instance
 
 # object files and libraries
 *.o
