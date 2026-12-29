@@ -24,13 +24,9 @@ void enableRawMode() {
 
 int main(void)
 {
+    printf("\033[?1049h");
     enableRawMode();
     printf("Hello World \n");
-    printf("\n");
-    printf("\n");
-    printf("\n");
-    printf("\n");
-    printf("\n");
     printf("=============================================\n");
     printf("\n");
     printf("What do you want to do? \n");
@@ -59,6 +55,7 @@ int main(void)
         printf("Chosen file path: %s \n",filepath);
     }
     disableRawMode();
+    printf("\033[?1049l");
     return 0;
 }
 

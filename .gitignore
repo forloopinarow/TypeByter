@@ -3,6 +3,7 @@ main
 typer
 instance
 recources.txt
+terminal
 
 # object files and libraries
 *.o
