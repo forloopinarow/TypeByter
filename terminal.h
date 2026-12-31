@@ -3,5 +3,6 @@
 
 void enableRawMode(void);
 void disableRawMode(void);
+void alternateScreenBuffer(void);
 
 #endif

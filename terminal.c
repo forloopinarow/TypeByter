@@ -5,13 +5,8 @@
 
 struct termios orig_termios; //for terminal manipulation
 
-int main(){
-    printf("Hello World\n");
-
-    return 1;
-}
-
-
+//Keyword to remember, ANSI ESCAPE SEQUENCE
+//Link https://invisible-island.net/xterm/ctlseqs/ctlseqs.html
 
 void disableRawMode() {
   tcsetattr(STDIN_FILENO, TCSAFLUSH, &orig_termios);
@@ -23,4 +18,9 @@ void enableRawMode() {
   struct termios raw = orig_termios;
   raw.c_lflag &= ~(ECHO);
   tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw);
+}
+
+void alternateScreenBuffer(){
+  printf("\033[?1049h");
+  fflush(stdout);
 }

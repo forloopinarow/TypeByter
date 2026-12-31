@@ -4,6 +4,7 @@ typer
 instance
 recources.txt
 terminal
+menu
 
 # object files and libraries
 *.o
