@@ -14,8 +14,14 @@ int main(){
     char c;
     while (read(STDIN_FILENO, &c, 1) == 1 && c != 'q') {
         if (c == '1') {
+            disableRawMode();
+            returnNormalBuffer();
+
+            execl("./typing", "typing", NULL);
+
+            perror("execl");
             return 1;
-        } 
+        }
         if (c == '2') {
             return 1;
         } 
