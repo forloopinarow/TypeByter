@@ -5,7 +5,6 @@
 
 struct termios orig_termios; //for terminal manipulation
 
-//Keyword to remember, ANSI ESCAPE SEQUENCE
 //Link https://invisible-island.net/xterm/ctlseqs/ctlseqs.html
 
 void disableRawMode() {
@@ -21,7 +20,17 @@ void enableRawMode() {
   tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw);
 }
 
+void returnNormalBuffer(){
+  printf("\033[?1049l");
+  fflush(stdout);
+}
+
+//1.1.2027
+//Soooo humble
+//Oh my days, ich bin so schlau, ich hab selber 
+// ausgedacht das ich noch immer im buffer drinnen war
 void alternateScreenBuffer(){
+  atexit(returnNormalBuffer);
   printf("\033[?1049h");
   fflush(stdout);
 }
